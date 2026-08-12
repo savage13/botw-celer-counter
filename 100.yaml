@@ -1,0 +1,200 @@
+# - use: ./locations.yaml
+# - use: ./100.yaml
+# - use: variables
+#   with:
+#     init:
+#       # These vaiables are expected to be set
+#       # With DLC
+#       #with-dlc: 1
+#       #great-plateau-count: 2
+#       #map-pct-items-total: 1227
+#       # Without DLC
+#       with-dlc: 0
+#       great-plateau-count: 1
+#       map-pct-items-total: 1209
+
+# Counters
+# counter-divine-beast-enter      4      4
+# counter-divine-beast-done       4      4
+# counter-shrine                120    120
+# counter-dlc-shrine                    16
+# counter-tower                  15     15
+# counter-location              164    165
+# korok-seed                    900    900
+# counter-calamity-ganon          1      1
+# counter-dark-beast-ganon        1      1
+# counter-maz-koshia                     1
+# Total                        1209   1227
+
+tags:
+  counter-location:
+    color: black
+    background: lightblue
+    split-type: Location
+  map-pct-items:
+    color: white
+    bold: true
+
+presets:
+  Location:
+    text: $(0)
+    icon: location
+    counter: .var(counter-location)
+    vars:
+      - _x: $(1)
+      - counter-location: .add(_x)
+  
+  MapPct:
+    # .var(pad 3:map-pct)..var(last2:pad03:map-pct-fract)
+    text: map% (.var(map-pct-items) / .var(map-pct-items-total))
+    comment: .var(map-pct)
+    vars:
+      - map-pct-items: .var(counter-location)
+      - map-pct-items: .add(korok-seed)
+      - map-pct-items: .add(counter-tower)
+      - map-pct-items: .add(counter-shrine)
+      - _x: .var(counter-dlc-shrine)
+      - _x: .mul(with-dlc)
+      - map-pct-items: .add(_x)
+      - map-pct-items: .add(counter-calamity-ganon)
+      - map-pct-items: .add(counter-dark-beast-ganon)
+      - map-pct-items: .add(counter-divine-beast-done)
+      - map-pct-items: .add(counter-divine-beast-enter)
+      - _y: .var(counter-maz-koshia)
+      - _y: .mul(with-dlc)
+      - map-pct-items: .add(_y)
+      - map-pct-count: .add(1)
+      - map-pct: .var(map-pct-items)
+      - map-pct: .mul(100)
+      - map-pct: .div(map-pct-items-total)
+      #- map-pct-fract: .var(map-pct)
+      #- map-pct-fract: .mul(100)
+
+  ShrineDlc:
+    text: ".shrine-dlc($(0))"
+    icon: $(1)
+    icon-priority: 0
+    counter: .var(counter-dlc-shrine)
+    coord: [$(2), $(3), $(4)]
+    time-override: $(5)
+
+  Tower:
+    text: ".loc($(0) Tower)"
+    icon: tower
+    icon-priority: 0
+    coord: [$(1), $(2), $(3)]
+    # var(pad 3:map-pct)..var(last2:pad03:map-pct-fract)
+    notes: .var(map-pct-items) / .var(map-pct-items-total)
+    comment: .var(map-pct)
+    counter: .var(counter-tower)
+    vars:
+      - map-pct-items: .var(counter-location)
+      - map-pct-items: .add(korok-seed)
+      - map-pct-items: .add(counter-tower)
+      - map-pct-items: .add(counter-shrine)
+      - _x: .var(counter-dlc-shrine)
+      - _x: .mul(with-dlc)
+      - map-pct-items: .add(_x)
+      - map-pct-items: .add(counter-calamity-ganon)
+      - map-pct-items: .add(counter-dark-beast-ganon)
+      - map-pct-items: .add(counter-divine-beast-done)
+      - map-pct-items: .add(counter-divine-beast-enter)
+      - map-pct-items: .add(1) # For the Tower
+      - map-pct: .var(map-pct-items)
+      - map-pct: .mul(100)
+      - map-pct: .div(map-pct-items-total)
+      #- map-pct-fract: .var(map-pct)
+      #- map-pct-fract: .mul(100)
+
+  _MapPct:
+    Show:
+      presets: _MapPct
+
+  _Boss:
+    CalamityGanon:
+      text: Calamity Ganon
+      counter: .var(counter-calamity-ganon)
+      icon: ganon
+      coord: [-254.00, 191.01, -1061.37]
+    DarkBeastGanon:
+      text: Dark Beast Ganon
+      counter: .var(counter-dark-beast-ganon)
+      icon: ganon
+    MazKoshia:
+      text: Monk Maz Koshia
+      counter: .var(counter-maz-koshia)
+      icon: maz
+    Maz:
+      presets: _Boss::MazKoshia
+    Thunderblight:
+      text: Vah Naboris
+      counter: .var(counter-divine-beast-done)
+      icon: naboris-done
+      coord: [-2110.15, 545.51, 2616.95]
+      comment: Thunderblight
+    Waterblight:
+      text: Vah Ruta
+      counter: .var(counter-divine-beast-done)
+      icon: ruta-done
+      coord: [2970.18, 462.28, 235.47]
+      comment: Wateblight
+    Windblight:
+      text: Vah Medoh
+      counter: .var(counter-divine-beast-done)
+      icon: medoh-done
+      coord: [-3614.10, 571.16, -1862.06]
+      comment: Windblight
+    Fireblight:
+      text: Vah Rudania
+      counter: .var(counter-divine-beast-done)
+      icon: rudania-done
+      coord: [2451.85, 1007.58, -2559.08]
+      comment: Fireblight
+    _Fireblight:
+      Enter:
+        text: Vah Rudania Enter
+        counter: .var(counter-divine-beast-enter)
+        icon: rudania-enter
+        coord: [2451.85, 1007.58, -2559.08]
+        comment: Fireblight
+    _Windblight:
+      Enter:
+        text: Vah Medoh Enter
+        counter: .var(counter-divine-beast-enter)
+        icon: medoh-enter
+        coord: [-3620.00, 739.95, -2110.00]
+        comment: Windblight
+    _Waterblight:
+      Enter:
+        text: Vah Ruta Enter
+        counter: .var(counter-divine-beast-enter)
+        icon: ruta-enter
+        coord: [3662.40, 315.66, -175.42]
+        comment: Waterblight
+    _Thunderblight:
+      Enter:
+        text: Vah Naboris Enter
+        counter: .var(counter-divine-beast-enter)
+        icon: naboris-enter
+        coord: [-2754.62, 112.53, 3749.44]
+        comment: Thunderblight
+    VahNaboris:
+      presets: _Boss::Thunderblight
+    VahRuta:
+      presets: _Boss::Waterblight
+    VahMedoh:
+      presets: _Boss::Windblight
+    VahRudania:
+      presets: _Boss::Fireblight
+    _VahRudania:
+      Enter:
+        presets: _Boss::Fireblight::Enter
+    _VahRuta:
+      Enter:
+        presets: _Boss::Waterblight::Enter
+    _VahMedoh:
+      Enter:
+        presets: _Boss::Windblight::Enter
+    _VahNaboris:
+      Enter:
+        presets: _Boss::Thunderblight::Enter

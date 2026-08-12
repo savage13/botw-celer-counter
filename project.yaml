@@ -1,0 +1,38 @@
+title: Location Test
+
+version: 1.0.0
+
+route:
+  use: ./main.yaml
+
+config:
+  - use: Pistonight/celer-presets/botw/full.yaml
+  - use: ./locations.yaml
+  - use: ./100.yaml
+  - plugins:
+    - use: link
+    - use: split-format
+      with:
+        Shrines: ".var(counter-korok) - .prop(text)"
+    - use: variables
+      with:
+        init:
+          # With DLC
+          with-dlc: 1
+          great-plateau-count: 2
+          map-pct-items-total: 1227
+          # Without DLC
+          #with-dlc: 0
+          #great-plateau-count: 1
+          #map-pct-items-total: 1209
+        expose: true
+  - tags:
+      user-defined-split:
+        color: black
+        background: orange
+        split-type: UserDefined
+  - splits:
+    - user-defined-split
+
+    
+

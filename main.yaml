@@ -1,0 +1,59 @@
+
+- Segment:
+  - _MapPct
+  - _Korok::A01:
+      notes: .var(map-pct-count)
+  - _MapPct
+  - _Korok::A02:
+      notes: .var(map-pct-count), .var(map-pct-items) / .var(map-pct-items-total), .var(map-pct)
+  - _MapPct
+  - All Koroks:
+      notes: 900
+      vars:
+        - korok-seed: .add(898)
+      comment: See .link([koroks.yaml]https://github.com/Pistonight/celer-presets/blob/main/botw/parts/koroks.yaml)
+  - _MapPct
+  - All Shrines:
+      notes: 120
+      vars:
+        - counter-shrine: .add(120)
+      comment: See .link([shrines.yaml]https://github.com/Pistonight/celer-presets/blob/main/botw/parts/shrines.yaml)
+  - _MapPct
+  - All Towers:
+      notes: 15
+      vars:
+        - counter-tower: .add(15)
+      comment: See .link([towers.yaml]https://github.com/Pistonight/celer-presets/blob/main/botw/parts/towers.yaml)
+  - _MapPct
+  - All Locations:
+      notes: .var(counter-location)
+      vars:
+        - counter-location: .add(163)
+        - counter-location: .add(great-plateau-count)
+      comment: See locations.yaml
+  - _MapPct
+  - All DLC Shrines:
+      notes: 16
+      vars:
+        - counter-dlc-shrine: .add(16)
+      comment: See .link([shrines.yaml]https://github.com/Pistonight/celer-presets/blob/main/botw/parts/shrines.yaml)
+  - _MapPct
+
+  - _Boss::VahNaboris::Enter
+  - _Boss::Thunderblight
+
+  - _Boss::VahRuta::Enter
+  - _Boss::Waterblight
+
+  - _Boss::VahMedoh::Enter
+  - _Boss::VahMedoh
+
+  - _Boss::VahRudania::Enter
+  - _Boss::VahRudania
+
+  - _Boss::CalamityGanon
+  - _Boss::DarkBeastGanon
+
+  - _Boss::MazKoshia
+  - _MapPct
+
